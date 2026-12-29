@@ -407,7 +407,7 @@
                 </div>
                 <div class="text-center sm:text-right bg-white/10 backdrop-blur-sm border border-white/20 px-5 py-3 rounded-2xl shrink-0">
                     <p class="text-xs uppercase tracking-wider text-blue-200">Skor Literasi TKA</p>
-                    <p id="finalNumeracyScore" class="text-4xl sm:text-5xl font-extrabold text-yellow-400">0</p>
+                    <p id="finalLiteracyScore" class="text-4xl sm:text-5xl font-extrabold text-yellow-400">0</p>
                     <p class="text-[11px] text-blue-100">Skala 0 - 100</p>
                 </div>
             </div>
@@ -662,8 +662,9 @@
                 domain: 'Kebahasaan: Makna Kata dalam Konteks',
                 passageTitle: 'Cerpen: Peta di Balik Lemari Kayu',
                 passage: `Selama dua pekan terakhir, warga desa mengeluhkan debit air di petak sawah bagian timur yang cepat menyusut begitu hujan jarang turun.`,
-                text: 'Pada kalimat tersebut, kata "menyusut" paling tepat bermakna .... (tulis 1 kata, misal: berkurang)',
+                text: 'Pada kalimat tersebut, kata "menyusut" paling tepat bermakna .... (tulis 1 kata)',
                 correct: 'berkurang',
+                accepted: ['mengecil', 'menurun'],
                 explanation: 'Dalam konteks debit air, "menyusut" berarti berkurang volumenya.'
             },
             {
@@ -712,7 +713,7 @@
                     'Menjamin pembaca tidak perlu lagi memeriksa kebenaran data di sumber lain'
                 ],
                 correct: [0, 1, 2],
-                explanation: 'Ketiga opsi awal tercantum jelas pada paragraf kedua dan ketiga.'
+                explanation: 'Ketiga opsi awal tercantum jelas pada bacaan di atas.'
             },
             {
                 id: 'B9',
@@ -848,8 +849,9 @@
                 domain: 'Kebahasaan: Konjungsi Antarparagraf',
                 passageTitle: 'Teks Rumpang',
                 passage: `Penggunaan transportasi umum dapat mengurangi kepadatan kendaraan di jalan raya pada jam berangkat sekolah. ..., kelancaran perjalanan juga bergantung pada ketepatan jadwal dan kenyamanan halte.`,
-                text: 'Frasa penghubung antarkalimat yang tepat untuk menyatakan tambahan informasi pada titik-titik tersebut adalah .... (2 kata, misal: selain itu)',
+                text: 'Frasa penghubung antarkalimat yang tepat untuk menyatakan tambahan informasi pada titik-titik tersebut adalah .... (2 kata)',
                 correct: 'selain itu',
+                accepted: ['di samping itu'],
                 explanation: 'Frasa "Selain itu" tepat digunakan untuk menambahkan informasi pendukung pada kalimat berikutnya.'
             },
             {
@@ -933,7 +935,7 @@
                 domain: 'Kebahasaan: Tanda Baca & Ejaan',
                 passageTitle: 'Kaidah Penulisan',
                 passage: `Dalam penulisan kalimat langsung, tanda petik ganda ("...") mengapit petikan langsung dari pembicaraan, dan tanda baca akhir kalimat diletakkan di dalam tanda petik jika bagian tersebut merupakan satu kalimat utuh.`,
-                text: 'Benar atau Salah: "Penulisan \'Besok pagi kita mulai kerja bakti,\' kata ketua kelas, sudah menggunakan tanda baca petik dan koma yang tepat."',
+                text: 'Benar atau Salah: Penulisan "Besok pagi kita mulai kerja bakti," kata ketua kelas, sudah menggunakan tanda baca petik ganda dan koma yang tepat.',
                 options: ['Benar', 'Salah'],
                 correct: 0,
                 explanation: 'Benar. Petikan langsung diikuti tanda koma di dalam tanda petik sebelum ujaran pengiring "kata ketua kelas".'
@@ -946,6 +948,7 @@
                 passage: `Guru memberikan apresiasi atas ketekunan siswa dalam menyusun portofolio bacaan selama satu semester.`,
                 text: 'Kata "apresiasi" pada kalimat tersebut paling dekat maknanya dengan kata .... (1 kata)',
                 correct: 'penghargaan',
+                accepted: ['penilaian positif'],
                 explanation: 'Dalam konteks tersebut, apresiasi berarti penghargaan atau penilaian positif atas suatu karya/usaha.'
             },
             {
@@ -1033,7 +1036,7 @@
                 type: 'short',
                 domain: 'Informasi: Istilah Kesastraan / Literasi',
                 passageTitle: 'Teks Singkat',
-                passage: `Pesan moral atau pelajaran hidup yang ingin disampaikan pengarang kepada pembaca melalui peristiwa dan tokoh dalam cerita disebut amanat.`,
+                passage: `Gagasan pokok atau pokok pikiran yang mendasari keseluruhan isi sebuah cerita atau karangan disebut tema, sedangkan pesan moral yang ingin disampaikan pengarang disebut amanat.`,
                 text: 'Istilah untuk gagasan pokok atau pokok pikiran yang mendasari keseluruhan isi sebuah cerita atau karangan disebut .... (1 kata)',
                 correct: 'tema',
                 explanation: 'Gagasan pokok yang mendasari keseluruhan cerita atau karangan disebut tema.'
@@ -1058,15 +1061,15 @@
                 passageTitle: 'Teks Singkat',
                 passage: 'Kesimpulan yang disampaikan narasumber terdengar sangat jelas dan mudah dipahami peserta.',
                 text: 'Lawan kata (antonim) dari kata "jelas" dalam konteks tersebut adalah .... (1 kata)',
-                correct: 'kabur', explanation: 'Antonim kontekstual dari "jelas" adalah "kabur" atau "samar".'
+                correct: 'kabur', accepted: ['samar'], explanation: 'Antonim kontekstual dari "jelas" adalah "kabur" atau "samar".'
             },
             {
                 id: 'B34', type: 'multiple', domain: 'Informasi: Unsur Teks Berita',
                 passageTitle: 'Laporan Singkat: Festival Literasi Siswa',
                 passage: 'Pekan lalu, OSIS bersama tim perpustakaan menggelar pameran resensi buku, lomba debat ilmiah, dan bedah cerpen karya siswa kelas VII–IX di aula sekolah.',
                 text: 'Informasi yang terdapat dalam teks tersebut meliputi .... (Pilih lebih dari satu)',
-                options: ['Penyelenggara kegiatan adalah OSIS dan tim perpustakaan', 'Terdapat pameran resensi buku dan lomba debat ilmiah', 'Peserta kegiatan berasal dari kelas VII–IX', 'Kegiatan berlangsung di lapangan olahraga kota'],
-                correct: [0, 1, 2], explanation: 'Ketiga opsi pertama tercantum langsung pada teks.'
+                options: ['Penyelenggara kegiatan adalah OSIS dan tim perpustakaan', 'Terdapat pameran resensi buku dan lomba debat ilmiah', 'Kegiatan mencakup bedah cerpen karya siswa kelas VII–IX', 'Kegiatan berlangsung di lapangan olahraga kota'],
+                correct: [0, 1, 2], explanation: 'Ketiga opsi pertama tercantum langsung pada teks; teks menyebut karya siswa kelas VII–IX, bukan pesertanya.'
             },
             {
                 id: 'B35', type: 'single', domain: 'Sastra: Amanat Cerita',
@@ -1172,7 +1175,7 @@
                 passageTitle: 'Teks Naratif',
                 passage: 'Ia dikenal sebagai kutu buku karena hampir setiap waktu luang dihabiskan untuk membaca.',
                 text: 'Ungkapan "kutu buku" berarti orang yang .... (2 kata)',
-                correct: 'gemar membaca', explanation: 'Kutu buku adalah idiom untuk orang yang gemar membaca.'
+                correct: 'gemar membaca', accepted: ['suka membaca', 'rajin membaca', 'gemar baca'], explanation: 'Kutu buku adalah idiom untuk orang yang gemar membaca.'
             },
             {
                 id: 'B49', type: 'single', domain: 'Informasi: Menentukan Judul Tepat',
@@ -1210,7 +1213,7 @@
                 passageTitle: 'Teks Singkat',
                 passage: 'Ia tetap berangkat ke sekolah ... hujan turun sejak pagi.',
                 text: 'Kata hubung yang menyatakan pertentangan pada kalimat tersebut adalah .... (1 kata)',
-                correct: 'meskipun', explanation: 'Konjungsi "meskipun" atau "walaupun" menyatakan pertentangan.'
+                correct: 'meskipun', accepted: ['walaupun', 'biarpun'], explanation: 'Konjungsi "meskipun" atau "walaupun" menyatakan pertentangan.'
             },
             {
                 id: 'B54', type: 'single', domain: 'Informasi: Struktur Teks Ulasan',
@@ -1225,8 +1228,8 @@
                 passageTitle: 'Cuplikan Cerpen',
                 passage: 'Di tengah padatnya jadwal lomba, Arif menyempatkan mengajari adiknya membaca peta sebelum berangkat.',
                 text: 'Watak tokoh Arif yang tergambar dari kutipan tersebut adalah .... (Pilih lebih dari satu)',
-                options: ['Peduli', 'Berbagi pengetahuan', 'Tanggung jawab', 'Acuh tak acuh'],
-                correct: [0, 1, 2], explanation: 'Tindakan membantu adik menunjukkan kepedulian dan tanggung jawab.'
+                options: ['Peduli', 'Berbagi pengetahuan', 'Sombong', 'Acuh tak acuh'],
+                correct: [0, 1], explanation: 'Tindakan menyempatkan mengajari adik menunjukkan kepedulian dan sikap berbagi pengetahuan.'
             },
             {
                 id: 'B56', type: 'single', domain: 'Kebahasaan: Parafrasa',
@@ -1283,7 +1286,7 @@
         ];
 
         // ==================== 2. PENGACAKAN & PENYIMPANAN LOKAL ====================
-        const STORAGE_KEY = 'cbt_tka_smp453_literasi_v5';
+        const STORAGE_KEY = 'cbt_tka_smp453_literasi_v6';
         const EXAM_TOKEN = 'TKA2026';
         const PROCTOR_TOKEN = '453';
         const PROCTOR_PIN = '453';
@@ -1297,29 +1300,76 @@
             return copy;
         }
 
-        function prepareRandomizedQuestions(rawList, shuffleOptions = true, pickCount = null) {
-            let shuffledQuestions = shuffleArray(rawList);
-            if (typeof pickCount === 'number' && pickCount > 0 && pickCount < shuffledQuestions.length) {
-                shuffledQuestions = shuffledQuestions.slice(0, pickCount);
-            }
-            return shuffledQuestions.map((q) => {
-                const cloned = JSON.parse(JSON.stringify(q));
-                if (!shuffleOptions || !Array.isArray(cloned.options) || cloned.type === 'truefalse') {
-                    return cloned;
-                }
-                const indexedOpts = cloned.options.map((text, origIdx) => ({ text, origIdx }));
-                const shuffledOpts = shuffleArray(indexedOpts);
-                cloned.options = shuffledOpts.map(o => o.text);
+        // Soal yang berbagi satu bacaan/stimulus wajib tetap sekelompok saat pengacakan:
+        // seluruh anggota grup masuk bersama atau tidak sama sekali, dengan urutan mengikuti teks asli.
+        const STIMULUS_GROUPS = {
+            cerpen_peta: ['B1', 'B2', 'B3', 'B4', 'B5'],
+            artikel_daya_ingat: ['B6', 'B7', 'B8', 'B9', 'B10'],
+            laporan_kompos: ['B12', 'B13', 'B14'],
+            ulasan_peta_kota: ['B18', 'B19', 'B20'],
+            eksplanasi_embun: ['B26', 'B27']
+        };
 
-                if (cloned.type === 'single') {
-                    cloned.correct = shuffledOpts.findIndex(o => o.origIdx === q.correct);
-                } else if (cloned.type === 'multiple' && Array.isArray(q.correct)) {
-                    cloned.correct = q.correct
-                        .map(origIdx => shuffledOpts.findIndex(o => o.origIdx === origIdx))
-                        .sort((a, b) => a - b);
-                }
-                return cloned;
+        function buildQuestionUnits(rawList) {
+            const byId = new Map(rawList.map(q => [q.id, q]));
+            const used = new Set();
+            const units = [];
+            for (const ids of Object.values(STIMULUS_GROUPS)) {
+                const members = ids.map(id => byId.get(id)).filter(Boolean);
+                members.forEach(q => used.add(q.id));
+                if (members.length) units.push({ group: true, questions: members });
+            }
+            rawList.forEach(q => {
+                if (!used.has(q.id)) units.push({ group: false, questions: [q] });
             });
+            return units;
+        }
+
+        function shuffleQuestionOptions(q) {
+            const cloned = JSON.parse(JSON.stringify(q));
+            const canShuffle = ['single', 'multiple'].includes(cloned.type) && Array.isArray(cloned.options);
+            if (!canShuffle) return cloned;
+            const indexedOpts = cloned.options.map((text, origIdx) => ({ text, origIdx }));
+            const shuffledOpts = shuffleArray(indexedOpts);
+            cloned.options = shuffledOpts.map(o => o.text);
+
+            if (cloned.type === 'single') {
+                cloned.correct = shuffledOpts.findIndex(o => o.origIdx === q.correct);
+            } else if (Array.isArray(q.correct)) {
+                cloned.correct = q.correct
+                    .map(origIdx => shuffledOpts.findIndex(o => o.origIdx === origIdx))
+                    .sort((a, b) => a - b);
+            }
+            return cloned;
+        }
+
+        function prepareRandomizedQuestions(rawList, shuffleOptions = true, pickCount = null) {
+            const limit = typeof pickCount === 'number' && pickCount > 0
+                ? Math.min(pickCount, rawList.length)
+                : rawList.length;
+            const units = shuffleArray(buildQuestionUnits(rawList));
+            const selectedUnits = [];
+            let total = 0;
+
+            // Pilih unit utuh (grup stimulus atau soal mandiri) tanpa pernah memotong grup.
+            for (const unit of units) {
+                if (total + unit.questions.length <= limit) {
+                    selectedUnits.push(unit);
+                    total += unit.questions.length;
+                }
+            }
+            // Sisa slot diisi hanya dari soal mandiri yang belum terpilih.
+            const leftoverStandalone = shuffleArray(
+                units.filter(u => !u.group && !selectedUnits.includes(u)).flatMap(u => u.questions)
+            );
+            while (total < limit && leftoverStandalone.length) {
+                selectedUnits.push({ group: false, questions: [leftoverStandalone.shift()] });
+                total++;
+            }
+
+            const ordered = shuffleArray(selectedUnits);
+            const picked = ordered.flatMap(u => u.questions);
+            return shuffleOptions ? picked.map(shuffleQuestionOptions) : picked.map(q => JSON.parse(JSON.stringify(q)));
         }
 
         const state = {
@@ -2271,7 +2321,13 @@
                 return q.correct.every((val, index) => val === userAns[index]);
             }
             if (q.type === 'short') {
-                return String(userAns).trim().toLowerCase() === String(q.correct).trim().toLowerCase();
+                const norm = s => String(s)
+                    .toLowerCase()
+                    .replace(/[.,!?;:"'()]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                const answers = [q.correct, ...(Array.isArray(q.accepted) ? q.accepted : [])];
+                return answers.some(a => norm(userAns) === norm(a));
             }
             if (q.type === 'matrix') {
                 if (!Array.isArray(q.statements) || !userAns || typeof userAns !== 'object') return false;
@@ -2355,7 +2411,7 @@
             resViolEl.innerHTML = `${state.violations} Pelanggaran • <span id="resCharacterBadge">${charPredicate}</span>`;
             resViolEl.className = state.violations === 0 ? 'font-bold text-emerald-700 text-right' : 'font-bold text-red-600 text-right';
 
-            document.getElementById('finalNumeracyScore').textContent = literacyScore;
+            document.getElementById('finalLiteracyScore').textContent = literacyScore;
             document.getElementById('resStage1Summary').textContent = `${stage1Correct} / ${s1List.length} Benar`;
             document.getElementById('resStage2Summary').textContent = `${stage2Correct} / ${s2List.length} Benar (${literacyScore}%)`;
             document.getElementById('resStage2Category').textContent = `Kategori: ${categoryText}`;
