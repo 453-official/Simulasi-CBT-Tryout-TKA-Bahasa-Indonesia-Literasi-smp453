@@ -1,4 +1,132 @@
-0 326 Q13 268 13 193 L13 72 Q39 52 51 17 Z" fill="#0f172a"/>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CBT Tryout TKA - SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            overscroll-behavior: none;
+        }
+        body.exam-kiosk-active {
+            overflow: auto;
+            touch-action: manipulation;
+        }
+        @keyframes sirenFlash {
+            0%, 100% { background-color: rgba(153, 27, 27, 0.96); }
+            50% { background-color: rgba(220, 38, 38, 0.98); }
+        }
+        .violation-flash {
+            animation: sirenFlash 0.6s infinite;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .passage-box {
+            max-height: 42vh;
+            overflow-y: auto;
+        }
+        @media (min-width: 768px) {
+            .passage-box {
+                max-height: 62vh;
+            }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; overflow: visible !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ==================== OVERLAY PELANGGARAN / TERKUNCI ==================== -->
+    <div id="securityModal" class="hidden fixed inset-0 z-[9999] violation-flash text-white flex flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-lg w-full bg-slate-900/90 border-2 border-red-400 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="w-20 h-20 mx-auto mb-4 bg-red-600 rounded-full flex items-center justify-center animate-bounce">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-red-400 mb-2">PERINGATAN KEAMANAN EXAMBROWSER!</h2>
+            <p id="violationReason" class="text-base sm:text-lg text-slate-200 mb-4 font-medium">
+                Terdeteksi aktivitas meninggalkan layar penuh / navigasi halaman ujian!
+            </p>
+            <div class="bg-red-950/80 border border-red-500/50 rounded-xl p-3 mb-5">
+                <p class="text-sm text-red-200">Status Pelanggaran Tercatat:</p>
+                <p id="violationCounterText" class="text-2xl font-extrabold text-yellow-400">Pelanggaran Tercatat — Masukkan PIN 453</p>
+            </div>
+
+            <div id="resumeExamBox">
+                <p class="text-xs text-slate-300 mb-4">Halaman ujian dikunci dalam mode layar penuh sampai ujian selesai. Dilarang keluar fullscreen, pindah tab, atau navigasi keluar.</p>
+                <button onclick="resumeExamFullscreen()" class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition transform active:scale-95">
+                    Masuk Layar Penuh & Lanjutkan Ujian
+                </button>
+            </div>
+
+            <div id="proctorUnlockBox" class="hidden">
+                <p class="text-sm text-yellow-300 font-semibold mb-3">
+                    Pelanggaran terdeteksi! Masukkan PIN Pengawas 453 untuk melanjutkan ujian (tetap dihitung di akhir sesi).
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="password" id="proctorTokenInput" placeholder="Masukkan PIN Pengawas (453)..." class="flex-1 px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white text-center font-bold tracking-widest uppercase focus:outline-none focus:border-yellow-400">
+                    <button onclick="unlockWithProctorToken()" class="py-3 px-5 bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-extrabold rounded-xl transition">
+                        Buka Kunci
+                    </button>
+                </div>
+                <p id="proctorErrorMsg" class="text-xs text-red-400 mt-2 hidden">Token Pengawas tidak valid. Silakan hubungi pengawas ruang.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PIN PENGAWAS RESET UJIAN ==================== -->
+    <div id="resetPinModal" class="hidden fixed inset-0 z-[9500] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1">Verifikasi PIN Pengawas untuk Reset</h3>
+            <p class="text-xs text-slate-500 mb-4">Peserta tidak diperkenankan mereset hasil ujian secara mandiri. Mintalah pengawas memasukkan PIN verifikasi.</p>
+            <input type="password" id="resetPinInput" placeholder="Masukkan PIN / Token Pengawas..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 outline-none font-bold text-center tracking-widest mb-2">
+            <p id="resetPinError" class="text-xs text-red-600 font-semibold mb-3 hidden">PIN Pengawas salah! Verifikasi ditolak.</p>
+            <div class="flex justify-end gap-2 mt-3">
+                <button onclick="closeResetPinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100">Batal</button>
+                <button onclick="confirmResetWithPin()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">Reset Tryout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI / PESAN CUSTOM ==================== -->
+    <div id="customDialog" class="hidden fixed inset-0 z-[9000] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="dialogIcon" class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 id="dialogTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="dialogMessage" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-3">
+                <button id="dialogCancelBtn" onclick="closeCustomDialog()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition">Batal</button>
+                <button id="dialogConfirmBtn" class="px-5 py-2.5 rounded-xl bg-blue-700 text-white font-semibold text-sm hover:bg-blue-800 transition shadow">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER UTAMA ==================== -->
+    <header class="bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#0284c7] text-white shadow-md sticky top-0 z-40 border-b-4 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div id="schoolLogoContainer" class="w-12 h-14 sm:w-14 sm:h-16 shrink-0 drop-shadow-md">
+                    <svg viewBox="0 0 300 340" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M45 10 Q150 32 255 10 Q268 48 295 68 L295 195 Q295 275 150 335 Q5 275 5 195 L5 68 Q32 48 45 10 Z" fill="#ffffff"/>
+                        <path d="M51 17 Q150 38 249 17 Q261 52 287 72 L287 193 Q287 268 150 326 Q13 268 13 193 L13 72 Q39 52 51 17 Z" fill="#0f172a"/>
                         <path d="M56 23 Q150 43 244 23 Q255 56 280 75 L280 191 Q280 262 150 318 Q20 262 20 191 L20 75 Q45 56 56 23 Z" fill="#16c624"/>
                         <polygon points="72,38 76,49 88,49 78,56 82,67 72,60 62,67 66,56 56,49 68,49" fill="#facc15"/>
                         <polygon points="110,38 114,49 126,49 116,56 120,67 110,60 100,67 104,56 94,49 106,49" fill="#facc15"/>
