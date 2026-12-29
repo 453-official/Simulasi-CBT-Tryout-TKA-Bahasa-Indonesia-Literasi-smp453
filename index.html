@@ -239,13 +239,13 @@
 
             <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-center">
                 <!-- Langkah 1: Isian Kartu Login TKA -->
-                <form id="loginForm" onsubmit="handlePrepareConfirmation(event)" class="space-y-4">
+                <form id="loginForm" onsubmit="startExamDirect(event)" class="space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
                         <div>
                             <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Login Cepat Peserta TKA</h3>
                             <p class="text-xs sm:text-sm text-slate-500">SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</p>
                         </div>
-                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Langkah 1 dari 2</span>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Langsung Mulai</span>
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
@@ -255,64 +255,12 @@
 
                     <div class="pt-1">
                         <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
-                            <span>Lanjut Konfirmasi &amp; Token</span>
+                            <span>Buka Layar Penuh &amp; Mulai Ujian</span>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
                 </form>
 
-                <!-- Langkah 2: Konfirmasi Data Peserta & Token Ujian -->
-                <div id="confirmCardPanel" class="hidden space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
-                        <div>
-                            <h3 class="text-xl font-extrabold text-slate-900">Konfirmasi Data Peserta Ujian</h3>
-                            <p class="text-xs text-slate-500">Pastikan seluruh data sesuai Kartu Login TKA sebelum membuka layar penuh</p>
-                        </div>
-                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Langkah 2 dari 2: Token &amp; Mulai</span>
-                    </div>
-
-                    <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">Nama Lengkap</span>
-                            <span id="confName" class="font-extrabold text-slate-900">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">NISN / Kelas</span>
-                            <span id="confNisnClass" class="font-extrabold text-slate-900">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">Tempat, Tanggal Lahir</span>
-                            <span id="confBirth" class="font-bold text-slate-800">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">Username Peserta</span>
-                            <span id="confUsername" class="font-mono font-bold text-blue-900">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">ID Proktor / Ruang &amp; Sesi</span>
-                            <span id="confProctorSession" class="font-bold text-slate-800">-</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[11px]">Mata Pelajaran</span>
-                            <span id="confSubject" class="font-bold text-slate-800">-</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Token Ujian</label>
-                        <input type="text" id="inputToken" required placeholder="Masukkan Token Ujian dari Pengawas" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-extrabold tracking-widest uppercase bg-slate-50 transition">
-                        <p id="loginTokenError" class="hidden text-xs text-red-600 font-semibold mt-1">Token ujian tidak valid! Silakan periksa kembali token dari pengawas.</p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                        <button type="button" onclick="backToLoginForm()" class="px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
-                            Kembali Edit Data
-                        </button>
-                        <button type="button" onclick="handleStartExam()" class="flex-1 py-3.5 px-6 bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            BUKA LAYAR PENUH & MULAI UJIAN
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1833,6 +1781,43 @@
             document.getElementById('confirmCardPanel').classList.remove('hidden');
         }
 
+        
+        function startExamDirect(e) {
+            if (e) e.preventDefault();
+            const fullName = (document.getElementById('inputName')?.value || '').trim();
+            if (!fullName) return;
+
+            state.student = {
+                name: fullName,
+                nisn: '-',
+                birthPlace: '-',
+                birthDate: '',
+                className: 'IX',
+                username: fullName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+                password: 'tka',
+                proctorId: 'PIN-453',
+                session: 'Tryout TKA',
+                subject: 'Bahasa Indonesia & Literasi + Survei Lingkungan Belajar'
+            };
+
+            state.questionsByStage = {
+                1: prepareRandomizedQuestions(stage1Questions, true),
+                2: prepareRandomizedQuestions(stage2Questions, true, 30),
+                3: prepareRandomizedQuestions(characterQuestions, false, 10)
+            };
+
+            updateHeaderStudentInfo();
+
+            state.isExamActive = true;
+            enableKioskLock();
+            enterFullscreen();
+
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('examView').classList.remove('hidden');
+
+            startStage(1, false);
+        }
+
         function backToLoginForm() {
             document.getElementById('confirmCardPanel').classList.add('hidden');
             document.getElementById('loginForm').classList.remove('hidden');
@@ -2399,12 +2384,6 @@
                 survey_score_pct: charPercentage,
                 violations_count: state.violations,
                 violation_code: '453'
-            }).then((dbRes) => {
-                const badge = document.getElementById('securityStatusBadge');
-                if (badge) {
-                    const label = dbRes.mode === 'cloud' ? 'TERSIMPAN DB' : 'TERANTRI LOKAL';
-                    badge.innerHTML = `<span class="text-xs font-bold text-emerald-300">UJIAN SELESAI • ${label}</span>`;
-                }
             });
 
         }
