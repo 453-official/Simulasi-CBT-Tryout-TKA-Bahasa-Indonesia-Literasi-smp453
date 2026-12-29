@@ -248,26 +248,9 @@
                         <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Langkah 1 dari 2</span>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Peserta</label>
-                            <input type="text" id="inputName" required placeholder="Ketik nama lengkap Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas (Opsional)</label>
-                                <select id="inputClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 outline-none text-sm font-medium">
-                                    <option value="9A" selected>Kelas IXA</option>
-                                    <option value="9B">Kelas IXB</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Status Penyimpanan Database</label>
-                                <div id="dbStatusText" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600">
-                                    Siap (Lokal + Cloud/Supabase)
-                                </div>
-                            </div>
-                        </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="inputName" required placeholder="Ketik nama lengkap Anda..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
                     </div>
 
                     <div class="pt-1">
@@ -1798,20 +1781,31 @@
             e.preventDefault();
             const fullName = document.getElementById('inputName').value.trim();
             if (!fullName) return;
-            const className = document.getElementById('inputClass')?.value || '9A';
 
             state.student = {
                 name: fullName,
                 nisn: '-',
                 birthPlace: '-',
                 birthDate: '',
-                className,
+                className: 'IX',
                 username: fullName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
                 password: 'tka',
                 proctorId: 'PIN-453',
                 session: 'Tryout TKA',
                 subject: 'Bahasa Indonesia & Literasi + Survei Lingkungan Belajar'
             };
+
+            document.getElementById('confName').textContent = state.student.name;
+            document.getElementById('confNisnClass').textContent = 'Peserta TKA';
+            document.getElementById('confBirth').textContent = 'Login Nama Lengkap';
+            document.getElementById('confUsername').textContent = state.student.username;
+            document.getElementById('confProctorSession').textContent = 'Kode Pelanggaran: 453';
+            document.getElementById('confSubject').textContent = state.student.subject;
+
+            document.getElementById('loginTokenError').classList.add('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('confirmCardPanel').classList.remove('hidden');
+        };
 
             document.getElementById('confName').textContent = state.student.name;
             document.getElementById('confNisnClass').textContent = `Kelas ${state.student.className}`;
