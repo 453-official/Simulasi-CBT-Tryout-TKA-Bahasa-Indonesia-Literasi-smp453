@@ -63,7 +63,7 @@
             </p>
             <div class="bg-red-950/80 border border-red-500/50 rounded-xl p-3 mb-5">
                 <p class="text-sm text-red-200">Status Pelanggaran Tercatat:</p>
-                <p id="violationCounterText" class="text-2xl font-extrabold text-yellow-400">Pelanggaran ke-1 dari Maksimal 3</p>
+                <p id="violationCounterText" class="text-2xl font-extrabold text-yellow-400">Pelanggaran Tercatat — Masukkan PIN 453</p>
             </div>
 
             <div id="resumeExamBox">
@@ -75,10 +75,10 @@
 
             <div id="proctorUnlockBox" class="hidden">
                 <p class="text-sm text-yellow-300 font-semibold mb-3">
-                    Batas pelanggaran terlampaui! Ujian dikunci otomatis. Hubungi Pengawas Ruang untuk memasukkan Token Buka Kunci.
+                    Pelanggaran terdeteksi! Masukkan PIN Pengawas 453 untuk melanjutkan ujian (tetap dihitung di akhir sesi).
                 </p>
                 <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="password" id="proctorTokenInput" placeholder="Masukkan Token Pengawas..." class="flex-1 px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white text-center font-bold tracking-widest uppercase focus:outline-none focus:border-yellow-400">
+                    <input type="password" id="proctorTokenInput" placeholder="Masukkan PIN Pengawas (453)..." class="flex-1 px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white text-center font-bold tracking-widest uppercase focus:outline-none focus:border-yellow-400">
                     <button onclick="unlockWithProctorToken()" class="py-3 px-5 bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-extrabold rounded-xl transition">
                         Buka Kunci
                     </button>
@@ -93,7 +93,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Verifikasi PIN Pengawas untuk Reset</h3>
             <p class="text-xs text-slate-500 mb-4">Peserta tidak diperkenankan mereset hasil ujian secara mandiri. Mintalah pengawas memasukkan PIN verifikasi.</p>
-            <input type="password" id="resetPinInput" placeholder="Masukkan PIN Pengawas..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 outline-none font-bold text-center tracking-widest mb-2">
+            <input type="password" id="resetPinInput" placeholder="Masukkan PIN / Token Pengawas..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 outline-none font-bold text-center tracking-widest mb-2">
             <p id="resetPinError" class="text-xs text-red-600 font-semibold mb-3 hidden">PIN Pengawas salah! Verifikasi ditolak.</p>
             <div class="flex justify-end gap-2 mt-3">
                 <button onclick="closeResetPinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100">Batal</button>
@@ -160,7 +160,7 @@
                         <span class="hidden sm:inline-block bg-yellow-400 text-slate-950 text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded">FULLSCREEN KIOSK</span>
                     </div>
                     <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight mt-0.5">SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</h1>
-                    <p class="text-[11px] sm:text-xs text-blue-100">Tryout Tes Kemampuan Akademik (TKA) Literasi Teks Panjang</p>
+                    <p class="text-[11px] sm:text-xs text-blue-100">Tryout TKA Bahasa Indonesia &amp; Literasi + Survei Lingkungan Belajar</p>
                 </div>
             </div>
 
@@ -221,8 +221,8 @@
                         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-start gap-2.5">
                             <span class="w-6 h-6 rounded-lg bg-sky-400 text-slate-950 font-extrabold flex items-center justify-center shrink-0">3</span>
                             <div>
-                                <p class="font-bold text-white">Tahap 3: Survei Karakter (20 Menit)</p>
-                                <p class="text-blue-200 text-[11px]">15 pernyataan profil pelajar Pancasila &amp; skenario sikap.</p>
+                                <p class="font-bold text-white">Tahap 3: Survei Lingkungan Belajar (10 Menit)</p>
+                                <p class="text-blue-200 text-[11px]">10 pernyataan kondisi &amp; iklim lingkungan belajar.</p>
                             </div>
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                     <p class="font-bold text-red-300 mb-1">⚠ Aturan Keamanan Layar Penuh:</p>
                     <ul class="list-disc list-inside space-y-1 text-[11px]">
                         <li>Layar masuk <strong>Fullscreen</strong> saat ujian dimulai dan urutan soal/opsi diacak per peserta.</li>
-                        <li>Progres tersimpan otomatis; melampaui <strong>3x pelanggaran</strong> mengunci ujian hingga token pengawas dimasukkan.</li>
+                        <li>Progres tersimpan otomatis; setiap pelanggaran dikunci dengan <strong>PIN 453</strong>, tetap dihitung di akhir sesi, dan langsung dilanjutkan.</li>
                     </ul>
                 </div>
             </div>
@@ -242,90 +242,37 @@
                 <form id="loginForm" onsubmit="handlePrepareConfirmation(event)" class="space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
                         <div>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kartu Login Peserta TKA</h3>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Login Cepat Peserta TKA</h3>
                             <p class="text-xs sm:text-sm text-slate-500">SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</p>
                         </div>
-                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Langkah 1 dari 2: Isi Data Kartu</span>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Langkah 1 dari 2</span>
                     </div>
 
-                    <!-- Identitas Peserta -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-blue-900">A. Identitas Peserta</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Peserta</label>
+                            <input type="text" id="inputName" required placeholder="Ketik nama lengkap Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Peserta</label>
-                                <input type="text" id="inputName" required placeholder="Contoh: Ahmad Fauzi Ramadhan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">NISN</label>
-                                <input type="text" id="inputNisn" required placeholder="Contoh: 0091234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Tempat Lahir</label>
-                                <input type="text" id="inputBirthPlace" required placeholder="Contoh: Lamongan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Lahir</label>
-                                <input type="date" id="inputBirthDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
-                                <select id="inputClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas (Opsional)</label>
+                                <select id="inputClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 outline-none text-sm font-medium">
                                     <option value="9A" selected>Kelas IXA</option>
                                     <option value="9B">Kelas IXB</option>
                                 </select>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Kredensial Masuk -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-blue-900">B. Kredensial Masuk Peserta</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Username Peserta</label>
-                                <input type="text" id="inputUsername" required placeholder="Contoh: tka453_0091234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Password Peserta</label>
-                                <div class="relative">
-                                    <input type="password" id="inputPassword" required placeholder="Masukkan password kartu..." class="w-full px-3.5 py-2.5 pr-16 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
-                                    <button type="button" onclick="togglePasswordVisibility()" id="togglePwdBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-blue-700 hover:text-blue-900 px-1.5 py-0.5 rounded bg-blue-50">
-                                        Lihat
-                                    </button>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Status Penyimpanan Database</label>
+                                <div id="dbStatusText" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600">
+                                    Siap (Lokal + Cloud/Supabase)
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Informasi Pelaksanaan -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                        <p class="text-xs font-extrabold uppercase tracking-wider text-blue-900">C. Informasi Pelaksanaan</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">ID Proktor / Ruang</label>
-                                <input type="text" id="inputProctorId" required value="PROKTOR-453-R01" placeholder="Contoh: PROKTOR-453-R01" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Jadwal Sesi</label>
-                                <select id="inputSession" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
-                                    <option value="Sesi 1 (07.30 - 09.15 WIB)" selected>Sesi 1 (07.30 - 09.15 WIB)</option>
-                                    <option value="Sesi 2 (09.45 - 11.30 WIB)">Sesi 2 (09.45 - 11.30 WIB)</option>
-                                    <option value="Sesi 3 (13.00 - 14.45 WIB)">Sesi 3 (13.00 - 14.45 WIB)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label>
-                                <input type="text" id="inputSubject" required value="Bahasa Indonesia & Literasi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition">
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-1">
                         <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
-                            <span>Lanjut Konfirmasi Data Kartu Peserta</span>
+                            <span>Lanjut Konfirmasi &amp; Token</span>
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -486,7 +433,7 @@
 
                 <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
                     <span class="text-xs font-semibold text-slate-600">Catatan Pelanggaran Tab:</span>
-                    <span id="sidebarViolationBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0 / 3</span>
+                    <span id="sidebarViolationBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0x</span>
                 </div>
 
                 <div class="mt-3 bg-amber-50/80 border border-amber-200 rounded-xl p-3">
@@ -515,7 +462,7 @@
                 <div>
                     <span class="bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Sertifikat & Rekap Hasil Tryout</span>
                     <h2 class="text-xl sm:text-3xl font-extrabold mt-2">SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING</h2>
-                    <p class="text-xs sm:text-sm text-blue-100">Laporan Hasil Tryout TKA Bahasa Indonesia & Literasi Teks Panjang</p>
+                    <p class="text-xs sm:text-sm text-blue-100">Laporan Hasil Tryout TKA Bahasa Indonesia &amp; Literasi + Survei Lingkungan Belajar</p>
                 </div>
                 <div class="text-center sm:text-right bg-white/10 backdrop-blur-sm border border-white/20 px-5 py-3 rounded-2xl shrink-0">
                     <p class="text-xs uppercase tracking-wider text-blue-200">Skor Literasi TKA</p>
@@ -572,13 +519,13 @@
                     </div>
                     <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/60">
                         <p class="text-xs font-bold text-blue-800 uppercase">Tahap 2: Bahasa Indonesia & Literasi (75 Menit)</p>
-                        <p id="resStage2Summary" class="text-xl font-extrabold text-slate-900 mt-1">0 / 30 Benar</p>
+                        <p id="resStage2Summary" class="text-xl font-extrabold text-slate-900 mt-1">0x0 Benar</p>
                         <p id="resStage2Category" class="text-xs text-slate-600 mt-1">Kategori: Perlu Intervensi</p>
                     </div>
                     <div class="p-4 rounded-2xl border border-purple-200 bg-purple-50/60">
-                        <p class="text-xs font-bold text-purple-800 uppercase">Tahap 3: Survei Karakter (20 Menit)</p>
+                        <p class="text-xs font-bold text-purple-800 uppercase">Tahap 3: Survei Lingkungan Belajar (10 Menit)</p>
                         <p id="resCharacterScore" class="text-xl font-extrabold text-slate-900 mt-1">0%</p>
-                        <p class="text-xs text-slate-600 mt-1">Indeks Profil Pelajar Pancasila</p>
+                        <p class="text-xs text-slate-600 mt-1">Indeks Survei Lingkungan Belajar (10 Soal)</p>
                     </div>
                 </div>
 
@@ -604,6 +551,69 @@
     </div>
 
     <script>
+        
+        // ==================== 0. KONFIGURASI DATABASE (SUPABASE / REST) ====================
+        const DB_CONFIG = {
+            supabaseUrl: window.CBT_SUPABASE_URL || '',
+            supabaseAnonKey: window.CBT_SUPABASE_ANON_KEY || '',
+            tableName: 'tryout_tka_results',
+            endpointUrl: window.CBT_DB_ENDPOINT || ''
+        };
+
+        async function saveResultToDatabase(record) {
+            const queueKey = 'cbt_tka_db_queue_v1';
+            let queue = [];
+            try { queue = JSON.parse(localStorage.getItem(queueKey) || '[]'); } catch (e) { queue = []; }
+
+            const payload = {
+                ...record,
+                saved_client_at: new Date().toISOString()
+            };
+
+            const sendOne = async (item) => {
+                if (DB_CONFIG.supabaseUrl && DB_CONFIG.supabaseAnonKey) {
+                    const res = await fetch(`${DB_CONFIG.supabaseUrl.replace(/\/$/, '')}/rest/v1/${DB_CONFIG.tableName}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'apikey': DB_CONFIG.supabaseAnonKey,
+                            'Authorization': `Bearer ${DB_CONFIG.supabaseAnonKey}`,
+                            'Prefer': 'return=representation'
+                        },
+                        body: JSON.stringify(item)
+                    });
+                    if (!res.ok) throw new Error('Supabase HTTP ' + res.status);
+                    return true;
+                }
+                if (DB_CONFIG.endpointUrl) {
+                    const res = await fetch(DB_CONFIG.endpointUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(item)
+                    });
+                    if (!res.ok) throw new Error('Endpoint HTTP ' + res.status);
+                    return true;
+                }
+                return false;
+            };
+
+            try {
+                const sent = await sendOne(payload);
+                if (sent) {
+                    return { ok: true, mode: 'cloud' };
+                }
+            } catch (err) {
+                queue.push(payload);
+                try { localStorage.setItem(queueKey, JSON.stringify(queue)); } catch (e) {}
+                return { ok: false, mode: 'queued', error: err.message };
+            }
+
+            // Simpan antrean lokal bila endpoint belum dikonfigurasi
+            queue.push(payload);
+            try { localStorage.setItem(queueKey, JSON.stringify(queue)); } catch (e) {}
+            return { ok: true, mode: 'local_queue' };
+        }
+
         // ==================== 1. BANK SOAL TEKS PANJANG & HOTS ====================
         const stage1Questions = [
             {
@@ -1126,32 +1136,256 @@
                 text: 'Istilah untuk gagasan pokok atau pokok pikiran yang mendasari keseluruhan isi sebuah cerita atau karangan disebut .... (1 kata)',
                 correct: 'tema',
                 explanation: 'Gagasan pokok yang mendasari keseluruhan cerita atau karangan disebut tema.'
+            },
+            {
+                id: 'B31', type: 'single', domain: 'Informasi: Gagasan Utama Teks Eksposisi',
+                passageTitle: 'Artikel: Ruang Diskusi di Perpustakaan Sekolah',
+                passage: 'Perpustakaan tidak lagi sekadar tempat menyimpan rak buku, melainkan ruang kolaborasi tempat siswa bertukar gagasan, menyusun proyek, dan berlatih menyampaikan argumen berbasis bukti.',
+                text: 'Gagasan utama kutipan tersebut adalah ....',
+                options: ['Perpustakaan kini berfungsi sebagai ruang kolaborasi dan latihan argumen', 'Siswa dilarang meminjam buku cetak di perpustakaan', 'Rak buku harus dipindahkan ke luar gedung sekolah', 'Diskusi hanya boleh dilakukan di laboratorium komputer'],
+                correct: 0, explanation: 'Kalimat utama menegaskan pergeseran fungsi perpustakaan menjadi ruang kolaborasi dan literasi aktif.'
+            },
+            {
+                id: 'B32', type: 'truefalse', domain: 'Kebahasaan: Ejaan & Huruf Kapital',
+                passageTitle: 'Kaidah Penulisan Judul',
+                passage: 'Dalam penulisan judul karangan, kata tugas seperti di, ke, dari, dan, yang, serta untuk ditulis dengan huruf kecil kecuali di awal judul.',
+                text: 'Benar atau Salah: "Penulisan judul \'Strategi Membaca Cepat untuk Pelajar SMP\' sudah tepat menurut kaidah huruf kapital."',
+                options: ['Benar', 'Salah'], correct: 0, explanation: 'Benar. Kata tugas "untuk" diawali huruf kecil, sedangkan kata pokok diawali huruf kapital.'
+            },
+            {
+                id: 'B33', type: 'short', domain: 'Kebahasaan: Antonim',
+                passageTitle: 'Teks Singkat',
+                passage: 'Kesimpulan yang disampaikan narasumber terdengar sangat jelas dan mudah dipahami peserta.',
+                text: 'Lawan kata (antonim) dari kata "jelas" dalam konteks tersebut adalah .... (1 kata)',
+                correct: 'kabur', explanation: 'Antonim kontekstual dari "jelas" adalah "kabur" atau "samar".'
+            },
+            {
+                id: 'B34', type: 'multiple', domain: 'Informasi: Unsur Teks Berita',
+                passageTitle: 'Laporan Singkat: Festival Literasi Siswa',
+                passage: 'Pekan lalu, OSIS bersama tim perpustakaan menggelar pameran resensi buku, lomba debat ilmiah, dan bedah cerpen karya siswa kelas VII–IX di aula sekolah.',
+                text: 'Informasi yang terdapat dalam teks tersebut meliputi .... (Pilih lebih dari satu)',
+                options: ['Penyelenggara kegiatan adalah OSIS dan tim perpustakaan', 'Terdapat pameran resensi buku dan lomba debat ilmiah', 'Peserta kegiatan berasal dari kelas VII–IX', 'Kegiatan berlangsung di lapangan olahraga kota'],
+                correct: [0, 1, 2], explanation: 'Ketiga opsi pertama tercantum langsung pada teks.'
+            },
+            {
+                id: 'B35', type: 'single', domain: 'Sastra: Amanat Cerita',
+                passageTitle: 'Kutipan Cerpen',
+                passage: 'Meski naskah pidatonya sempat hilang karena terhapus, Rina memilih menuliskan ulang poin utamanya dari catatan kecil lalu berlatih dengan tenang sebelum tampil.',
+                text: 'Amanat yang dapat dipetik dari kutipan tersebut adalah ....',
+                options: ['Ketenangan dan persiapan cadangan membantu mengatasi kendala tak terduga', 'Catatan kecil tidak diperlukan saat menyiapkan pidato', 'Membatalkan penampilan lebih baik daripada menulis ulang', 'Kesalahan teknis selalu menandakan kegagalan'],
+                correct: 0, explanation: 'Rina tetap tenang dan mengandalkan catatan kecil untuk menyelesaikan tugasnya.'
+            },
+            {
+                id: 'B36', type: 'single', domain: 'Informasi: Kalimat Fakta',
+                passageTitle: 'Catatan Pengamatan',
+                passage: 'Pada bulan Oktober, jumlah pengunjung ruang baca tercatat 420 siswa, meningkat 15% dibanding bulan sebelumnya. Menurut pustakawan, suasana ruang baca kini terasa paling nyaman di sekolah.',
+                text: 'Kalimat yang termasuk FAKTA pada teks tersebut adalah ....',
+                options: ['Jumlah pengunjung ruang baca pada Oktober tercatat 420 siswa', 'Suasana ruang baca kini terasa paling nyaman di sekolah', 'Ruang baca pasti akan selalu penuh setiap hari', 'Semua siswa lebih menyukai buku fiksi'],
+                correct: 0, explanation: 'Jumlah pengunjung dan persentase kenaikan merupakan data terukur (fakta).'
+            },
+            {
+                id: 'B37', type: 'truefalse', domain: 'Kebahasaan: Kata Serapan',
+                passageTitle: 'Penyerapan Istilah',
+                passage: 'Istilah asing yang diserap ke dalam bahasa Indonesia disesuaikan ejaannya agar sesuai dengan sistem bunyi dan tata tulis baku.',
+                text: 'Benar atau Salah: "Bentuk serapan baku dari kata \'system\' adalah \'sistem\'."',
+                options: ['Benar', 'Salah'], correct: 0, explanation: 'Benar. Kata baku dalam KBBI adalah "sistem".'
+            },
+            {
+                id: 'B38', type: 'short', domain: 'Kebahasaan: Istilah Teks',
+                passageTitle: 'Teks Prosedur',
+                passage: 'Bagian teks yang berisi urutan langkah-langkah sistematis untuk melakukan suatu kegiatan disebut ....',
+                text: 'Istilah yang tepat untuk melengkapi kalimat tersebut adalah .... (1 kata)',
+                correct: 'prosedur', explanation: 'Rangkaian langkah sistematis merupakan ciri teks prosedur.'
+            },
+            {
+                id: 'B39', type: 'single', domain: 'Informasi: Simpulan Paragraf',
+                passageTitle: 'Teks Argumentasi',
+                passage: 'Membiasakan diri mencatat sumber rujukan sejak awal membuat daftar pustaka lebih akurat, memudahkan verifikasi pembaca, serta menghindarkan penulis dari kekeliruan kutipan.',
+                text: 'Simpulan yang paling tepat untuk paragraf tersebut adalah ....',
+                options: ['Pencatatan rujukan sejak awal meningkatkan akurasi dan integritas tulisan', 'Daftar pustaka hanya perlu dibuat untuk karya ilmiah tebal', 'Kutipan langsung tidak perlu disertai tahun terbit', 'Membaca ulang naskah tidak diperlukan'],
+                correct: 0, explanation: 'Paragraf menekankan manfaat pencatatan rujukan bagi akurasi dan kejelasan sumber.'
+            },
+            {
+                id: 'B40', type: 'multiple', domain: 'Kebahasaan: Kalimat Perintah & Saran',
+                passageTitle: 'Panduan Diskusi Kelas',
+                passage: 'Dalam forum diskusi, peserta diharapkan menyampaikan sanggahan dengan bukti, menghargai giliran bicara, dan menghindari serangan pribadi.',
+                text: 'Sikap yang dianjurkan dalam teks tersebut adalah .... (Pilih lebih dari satu)',
+                options: ['Menyertakan bukti saat menyanggah', 'Menghargai giliran berbicara', 'Menghindari serangan pribadi', 'Memotong pembicaraan agar cepat selesai'],
+                correct: [0, 1, 2], explanation: 'Ketiga opsi pertama sesuai dengan panduan diskusi.'
+            },
+            {
+                id: 'B41', type: 'single', domain: 'Sastra: Sudut Pandang',
+                passageTitle: 'Cuplikan Cerita',
+                passage: 'Aku memeriksa kembali kamus saku di ransel sebelum melangkah ke ruang lomba. Jantungku berdebar, tetapi keyakinanku tumbuh setelah mengingat latihan selama sebulan.',
+                text: 'Sudut pandang yang digunakan dalam kutipan tersebut adalah ....',
+                options: ['Orang pertama pelaku utama ("aku")', 'Orang ketiga serba tahu', 'Orang kedua tunggal ("kamu")', 'Campuran tanpa tokoh'],
+                correct: 0, explanation: 'Penggunaan kata ganti "aku" yang mengalami langsung peristiwa menandakan sudut pandang orang pertama.'
+            },
+            {
+                id: 'B42', type: 'truefalse', domain: 'Informasi: Ketepatan Ringkasan',
+                passageTitle: 'Ringkasan Artikel',
+                passage: 'Ringkasan yang baik mempertahankan gagasan utama teks asli secara singkat tanpa menambahkan opini baru dari peringkas.',
+                text: 'Benar atau Salah: "Meringkas teks boleh menambahkan pendapat pribadi yang bertentangan dengan isi teks asli."',
+                options: ['Benar', 'Salah'], correct: 1, explanation: 'Salah. Ringkasan harus setia pada gagasan pokok teks sumber.'
+            },
+            {
+                id: 'B43', type: 'short', domain: 'Kebahasaan: Tanda Baca',
+                passageTitle: 'Penulisan Perincian',
+                passage: 'Untuk memerinci tiga unsur atau lebih dalam satu kalimat, digunakan tanda baca ....',
+                text: 'Nama tanda baca yang dimaksud adalah .... (1 kata)',
+                correct: 'koma', explanation: 'Tanda koma dipakai untuk memisahkan unsur-unsur dalam pemerincian.'
+            },
+            {
+                id: 'B44', type: 'single', domain: 'Informasi: Tujuan Iklan Layanan Masyarakat',
+                passageTitle: 'Iklan Layanan Masyarakat',
+                passage: 'Matikan lampu dan cabut pengisi daya saat tidak digunakan. Langkah kecil Anda menghemat energi sekaligus menjaga bumi.',
+                text: 'Tujuan utama pesan tersebut adalah ....',
+                options: ['Mengajak masyarakat menghemat energi listrik secara sadar', 'Menawarkan produk lampu hemat daya dengan potongan harga', 'Melarang penggunaan listrik pada siang hari', 'Menginformasikan jadwal pemadaman bergilir'],
+                correct: 0, explanation: 'Pesan mengajak kebiasaan hemat energi untuk kelestarian lingkungan.'
+            },
+            {
+                id: 'B45', type: 'multiple', domain: 'Kebahasaan: Kata Berimbuhan',
+                passageTitle: 'Teks Singkat',
+                passage: 'Guru membimbing siswa menyusun ringkasan, menelaah struktur paragraf, dan memperbaiki pilihan kata.',
+                text: 'Kata berimbuhan pada kalimat tersebut yang menunjukkan tindakan aktif adalah ....',
+                options: ['membimbing', 'menyusun', 'menelaah', 'buku'],
+                correct: [0, 1, 2], explanation: 'Membimbing, menyusun, dan menelaah adalah verba aktif transitif.'
+            },
+            {
+                id: 'B46', type: 'single', domain: 'Informasi: Hubungan Sebab-Akibat',
+                passageTitle: 'Laporan Cuaca Lokal',
+                passage: 'Drainase di sekitar jalan desa dibersihkan sebelum musim hujan tiba, sehingga genangan air cepat surut ketika hujan deras turun.',
+                text: 'Akibat dari pembersihan drainase pada kalimat tersebut adalah ....',
+                options: ['Genangan air cepat surut saat hujan deras', 'Curah hujan menjadi lebih rendah', 'Jalan desa ditutup untuk kendaraan', 'Sampah menumpuk di saluran'],
+                correct: 0, explanation: 'Konjungsi "sehingga" menunjukkan akibat berupa genangan air cepat surut.'
+            },
+            {
+                id: 'B47', type: 'truefalse', domain: 'Sastra: Unsur Puisi',
+                passageTitle: 'Apresiasi Puisi',
+                passage: 'Majas dan citraan dalam puisi membantu pembaca membayangkan suasana, bunyi, serta perasaan yang ingin disampaikan penyair.',
+                text: 'Benar atau Salah: "Citraan dalam puisi hanya berkaitan dengan indra penglihatan saja."',
+                options: ['Benar', 'Salah'], correct: 1, explanation: 'Salah. Citraan mencakup penglihatan, pendengaran, perabaan, penciuman, dan pengecapan.'
+            },
+            {
+                id: 'B48', type: 'short', domain: 'Kebahasaan: Makna Ungkapan',
+                passageTitle: 'Teks Naratif',
+                passage: 'Ia dikenal sebagai kutu buku karena hampir setiap waktu luang dihabiskan untuk membaca.',
+                text: 'Ungkapan "kutu buku" berarti orang yang .... (2 kata)',
+                correct: 'gemar membaca', explanation: 'Kutu buku adalah idiom untuk orang yang gemar membaca.'
+            },
+            {
+                id: 'B49', type: 'single', domain: 'Informasi: Menentukan Judul Tepat',
+                passageTitle: 'Rancangan Artikel',
+                passage: 'Artikel ini membahas cara menyusun jadwal belajar mingguan, teknik membuat peta konsep, serta strategi mengevaluasi hasil latihan agar persiapan ujian lebih terarah.',
+                text: 'Judul yang paling sesuai dengan isi artikel tersebut adalah ....',
+                options: ['Strategi Terarah Menyiapkan Ujian Melalui Jadwal dan Peta Konsep', 'Sejarah Perkembangan Mesin Cetak di Eropa', 'Panduan Merawat Tanaman Hias di Teras', 'Daftar Harga Alat Tulis Kantor'],
+                correct: 0, explanation: 'Judul mencerminkan inti pembahasan jadwal belajar, peta konsep, dan evaluasi latihan.'
+            },
+            {
+                id: 'B50', type: 'multiple', domain: 'Informasi: Ciri Teks Deskripsi',
+                passageTitle: 'Teks Deskripsi',
+                passage: 'Teks deskripsi menggambarkan objek secara rinci sehingga pembaca seolah-olah melihat, mendengar, atau merasakan langsung objek tersebut.',
+                text: 'Ciri yang lazim ditemukan pada teks deskripsi adalah .... (Pilih lebih dari satu)',
+                options: ['Menggambarkan ciri fisik atau suasana secara rinci', 'Melibatkan pancaindra pembaca', 'Memfokuskan pada satu objek tertentu', 'Berisi langkah-langkah eksperimen laboratorium'],
+                correct: [0, 1, 2], explanation: 'Teks deskripsi berfokus pada perincian objek berbasis pancaindra.'
+            },
+            {
+                id: 'B51', type: 'single', domain: 'Kebahasaan: Kalimat Tanya Reflektif',
+                passageTitle: 'Penutup Esai',
+                passage: 'Jika setiap pembaca mau meluangkan sepuluh menit untuk memeriksa sumber berita, bukankah ruang publik kita akan jauh lebih sehat?',
+                text: 'Fungsi kalimat tanya pada kutipan tersebut adalah ....',
+                options: ['Menegaskan gagasan secara retoris agar pembaca merenung', 'Meminta jawaban angka statistik dari pembaca', 'Menyatakan ketidaktahuan penulis atas topik', 'Mengakhiri teks tanpa makna'],
+                correct: 0, explanation: 'Pertanyaan retoris dipakai untuk menegaskan argumen dan mengajak refleksi.'
+            },
+            {
+                id: 'B52', type: 'truefalse', domain: 'Informasi: Validitas Sumber',
+                passageTitle: 'Literasi Digital',
+                passage: 'Membandingkan dua atau lebih sumber tepercaya membantu mengurangi bias informasi sebelum mengambil keputusan.',
+                text: 'Benar atau Salah: "Cross-check lintas sumber bermanfaat untuk menguji konsistensi fakta."',
+                options: ['Benar', 'Salah'], correct: 0, explanation: 'Benar. Verifikasi silang membantu memastikan akurasi informasi.'
+            },
+            {
+                id: 'B53', type: 'short', domain: 'Kebahasaan: Kata Penghubung',
+                passageTitle: 'Teks Singkat',
+                passage: 'Ia tetap berangkat ke sekolah ... hujan turun sejak pagi.',
+                text: 'Kata hubung yang menyatakan pertentangan pada kalimat tersebut adalah .... (1 kata)',
+                correct: 'meskipun', explanation: 'Konjungsi "meskipun" atau "walaupun" menyatakan pertentangan.'
+            },
+            {
+                id: 'B54', type: 'single', domain: 'Informasi: Struktur Teks Ulasan',
+                passageTitle: 'Struktur Ulasan',
+                passage: 'Bagian yang memuat identitas karya, ringkasan singkat, analisis kelebihan dan kekurangan, serta rekomendasi pembaca merupakan bagian dari ....',
+                text: 'Jenis teks yang dimaksud adalah ....',
+                options: ['Teks ulasan (resensi)', 'Teks iklan baris', 'Teks pantun', 'Teks pengumuman jadwal'],
+                correct: 0, explanation: 'Resensi/ulasan menilai keunggulan, kelemahan, dan kelayakan karya.'
+            },
+            {
+                id: 'B55', type: 'multiple', domain: 'Sastra: Watak Tokoh',
+                passageTitle: 'Cuplikan Cerpen',
+                passage: 'Di tengah padatnya jadwal lomba, Arif menyempatkan mengajari adiknya membaca peta sebelum berangkat.',
+                text: 'Watak tokoh Arif yang tergambar dari kutipan tersebut adalah .... (Pilih lebih dari satu)',
+                options: ['Peduli', 'Berbagi pengetahuan', 'Tanggung jawab', 'Acuh tak acuh'],
+                correct: [0, 1, 2], explanation: 'Tindakan membantu adik menunjukkan kepedulian dan tanggung jawab.'
+            },
+            {
+                id: 'B56', type: 'single', domain: 'Kebahasaan: Parafrasa',
+                passageTitle: 'Kalimat Asli',
+                passage: 'Penggunaan bahasa yang santun memperkecil potensi kesalahpahaman dalam diskusi kelompok.',
+                text: 'Parafrasa yang paling tepat untuk kalimat tersebut adalah ....',
+                options: ['Diskusi kelompok cenderung lebih minim salah paham bila peserta berbahasa santun', 'Kesalahpahaman selalu terjadi meski bahasa sudah santun', 'Diskusi kelompok tidak memerlukan aturan bahasa', 'Bahasa santun hanya dipakai saat pidato resmi'],
+                correct: 0, explanation: 'Parafrasa mempertahankan makna inti dengan susunan kalimat yang berbeda.'
+            },
+            {
+                id: 'B57', type: 'truefalse', domain: 'Informasi: Infografis',
+                passageTitle: 'Membaca Data Visual',
+                passage: 'Infografis menggabungkan teks ringkas, angka, dan ikon agar informasi kompleks lebih cepat dipahami.',
+                text: 'Benar atau Salah: "Judul dan satuan pada grafik boleh diabaikan saat menafsirkan data."',
+                options: ['Benar', 'Salah'], correct: 1, explanation: 'Salah. Judul dan satuan wajib dibaca agar tafsiran tidak keliru.'
+            },
+            {
+                id: 'B58', type: 'short', domain: 'Kebahasaan: Unsur Kalimat',
+                passageTitle: 'Analisis Kalimat',
+                passage: 'Pada kalimat "Siswa kelas IX membaca buku referensi di perpustakaan", kata "membaca" berfungsi sebagai ....',
+                text: 'Fungsi sintaksis kata tersebut adalah .... (1 kata)',
+                correct: 'predikat', explanation: 'Kata kerja "membaca" menduduki fungsi predikat.'
+            },
+            {
+                id: 'B59', type: 'single', domain: 'Informasi: Evaluasi Argumen',
+                passageTitle: 'Teks Opini',
+                passage: 'Program jam baca pagi efektif meningkatkan kosakata siswa apabila disertai diskusi singkat dan buku yang sesuai tingkat keterbacaan.',
+                text: 'Syarat keberhasilan program menurut teks tersebut adalah ....',
+                options: ['Adanya diskusi singkat dan buku sesuai keterbacaan', 'Menghapus seluruh mata pelajaran lain', 'Membaca tanpa memahami isi', 'Memaksakan buku di luar jenjang'],
+                correct: 0, explanation: 'Teks menyebut syarat efektivitas berupa diskusi singkat dan kesesuaian tingkat keterbacaan.'
+            },
+            {
+                id: 'B60', type: 'single', domain: 'Informasi: Kesimpulan Umum',
+                passageTitle: 'Penutup Modul Literasi',
+                passage: 'Kemampuan memahami, menilai, dan menanggapi teks secara kritis menjadi fondasi belajar sepanjang hayat di berbagai bidang.',
+                text: 'Pernyataan yang paling sejalan dengan kutipan tersebut adalah ....',
+                options: ['Literasi kritis mendukung pembelajaran lintas bidang sepanjang hayat', 'Literasi hanya relevan untuk pelajaran bahasa saja', 'Membaca kritis tidak diperlukan setelah lulus sekolah', 'Informasi tertulis tidak perlu diuji kebenarannya'],
+                correct: 0, explanation: 'Kutipan menegaskan literasi kritis sebagai fondasi belajar lintas bidang.'
             }
         ];
 
+        // 10 SOAL SURVEI LINGKUNGAN BELAJAR
         const characterQuestions = [
-            { id: 'K1', dimension: 'Beriman, Bertakwa & Berakhlak Mulia', text: 'Saya membiasakan bersikap jujur saat mengerjakan tugas maupun ujian meskipun tidak sedang diawasi secara langsung.' },
-            { id: 'K2', dimension: 'Bernalar Kritis', text: 'Sebelum meyakini atau membagikan informasi yang baru saya baca, saya berusaha memeriksa kebenaran dan konteks sumbernya.' },
-            { id: 'K3', dimension: 'Mandiri', text: 'Saya berusaha menyelesaikan tugas belajar sesuai jadwal dan mengatur waktu secara bertanggung jawab.' },
-            { id: 'K4', dimension: 'Bergotong Royong', text: 'Saya bersedia membantu teman sekelompok yang mengalami kesulitan memahami bagian tugas bersama.' },
-            { id: 'K5', dimension: 'Berkebinekaan Global', text: 'Saya menghargai perbedaan pendapat, latar belakang, dan kebiasaan teman di lingkungan sekolah maupun masyarakat.' },
-            { id: 'K6', dimension: 'Kreatif', text: 'Saya mencoba mencari cara atau sudut pandang baru yang bermanfaat saat menyelesaikan masalah atau proyek belajar.' },
-            { id: 'K7', dimension: 'Beriman, Bertakwa & Berakhlak Mulia', text: 'Saya menjaga tutur kata agar tetap santun dan tidak merendahkan orang lain, baik secara langsung maupun di ruang digital.' },
-            { id: 'K8', dimension: 'Bernalar Kritis', text: 'Saya terbiasa mencari alasan atau bukti pendukung sebelum menerima suatu kesimpulan.' },
-            { id: 'K9', dimension: 'Mandiri', text: 'Ketika mengalami kekeliruan pada latihan soal, saya mempelajari pembahasannya untuk memperbaiki pemahaman.' },
-            { id: 'K10', dimension: 'Bergotong Royong', text: 'Saya ikut menjaga kebersihan dan kerapian ruang kelas serta lingkungan sekitar tanpa menunggu diperintah.' },
-            { id: 'K11', dimension: 'Berkebinekaan Global', text: 'Saya terbuka untuk mengenal budaya daerah dan tradisi yang beragam dengan sikap saling menghormati.' },
-            { id: 'K12', dimension: 'Kreatif', text: 'Saya berani menuangkan ide gagasan secara tertulis atau lisan dalam kegiatan diskusi maupun karya.' },
-            { id: 'K13', dimension: 'Mandiri', text: 'Saya tetap fokus pada tugas yang sedang dikerjakan dan tidak mudah teralihkan oleh hal-hal yang mengganggu.' },
-            { id: 'K14', dimension: 'Bergotong Royong', text: 'Dalam kerja kelompok, saya mendengarkan masukan anggota lain dan menerima keputusan bersama secara lapang dada.' },
-            { id: 'K15', dimension: 'Beriman, Bertakwa & Berakhlak Mulia', text: 'Saya bertanggung jawab atas tindakan yang saya lakukan dan bersedia mengakui kesalahan apabila keliru.' }
+            { id: 'LKB1', dimension: 'Iklim Keamanan Sekolah', text: 'Saya merasa aman, nyaman, dan bebas dari perundungan saat berada di lingkungan sekolah.' },
+            { id: 'LKB2', dimension: 'Iklim Kebinekaan', text: 'Sekolah dan kelas memfasilitasi sikap saling menghargai antarpeserta didik yang berbeda latar belakang.' },
+            { id: 'LKB3', dimension: 'Kualitas Pembelajaran', text: 'Guru menjelaskan tujuan pembelajaran serta mengaitkan materi bacaan dengan kehidupan sehari-hari.' },
+            { id: 'LKB4', dimension: 'Kualitas Pembelajaran', text: 'Kegiatan diskusi, tanya jawab, dan umpan balik di kelas membantu saya memahami teks lebih baik.' },
+            { id: 'LKB5', dimension: 'Fasilitas Literasi', text: 'Koleksi bacaan, sudut baca, dan media belajar di sekolah mudah diakses untuk latihan literasi.' },
+            { id: 'LKB6', dimension: 'Iklim Partisipatif', text: 'Peserta didik diberi kesempatan menyampaikan pendapat atau usulan kegiatan secara santun.' },
+            { id: 'LKB7', dimension: 'Dukungan Guru & Wali Kelas', text: 'Guru dan wali kelas memberikan arahan yang membangun ketika saya mengalami kesulitan belajar.' },
+            { id: 'LKB8', dimension: 'Kedisiplinan & Tata Tertib', text: 'Aturan kelas dan jadwal kegiatan diterapkan secara konsisten serta adil bagi semua warga sekolah.' },
+            { id: 'LKB9', dimension: 'Lingkungan Fisik Belajar', text: 'Pencahayaan, sirkulasi udara, dan kebersihan ruang belajar mendukung konsentrasi membaca.' },
+            { id: 'LKB10', dimension: 'Dukungan Rumah & Komunitas', text: 'Keluarga dan lingkungan sekitar mendukung kebiasaan membaca serta penyelesaian tugas belajar saya.' }
         ];
 
         // ==================== 2. PENGACAKAN & PENYIMPANAN LOKAL ====================
-        const STORAGE_KEY = 'cbt_tka_smp453_session_v3';
+        const STORAGE_KEY = 'cbt_tka_smp453_literasi_v5';
         const EXAM_TOKEN = 'TKA2026';
-        const PROCTOR_TOKEN = 'SMP453';
-        const PROCTOR_PIN = '4530';
+        const PROCTOR_TOKEN = '453';
+        const PROCTOR_PIN = '453';
 
         function shuffleArray(arr) {
             const copy = [...arr];
@@ -1162,8 +1396,11 @@
             return copy;
         }
 
-        function prepareRandomizedQuestions(rawList, shuffleOptions = true) {
-            const shuffledQuestions = shuffleArray(rawList);
+        function prepareRandomizedQuestions(rawList, shuffleOptions = true, pickCount = null) {
+            let shuffledQuestions = shuffleArray(rawList);
+            if (typeof pickCount === 'number' && pickCount > 0 && pickCount < shuffledQuestions.length) {
+                shuffledQuestions = shuffledQuestions.slice(0, pickCount);
+            }
             return shuffledQuestions.map((q) => {
                 const cloned = JSON.parse(JSON.stringify(q));
                 if (!shuffleOptions || !Array.isArray(cloned.options) || cloned.type === 'truefalse') {
@@ -1221,7 +1458,7 @@
         const stageConfig = {
             1: { title: 'TAHAP 1: LATIHAN (10 MENIT)', duration: 10 * 60, badgeClass: 'bg-emerald-100 text-emerald-800' },
             2: { title: 'TAHAP 2: BAHASA INDONESIA & LITERASI (75 MENIT)', duration: 75 * 60, badgeClass: 'bg-blue-100 text-blue-800' },
-            3: { title: 'TAHAP 3: SURVEI KARAKTER (20 MENIT)', duration: 20 * 60, badgeClass: 'bg-purple-100 text-purple-800' }
+            3: { title: 'TAHAP 3: SURVEI LINGKUNGAN BELAJAR (10 MENIT)', duration: 10 * 60, badgeClass: 'bg-purple-100 text-purple-800' }
         };
 
         function getStageQuestions(stageNum) {
@@ -1418,7 +1655,13 @@
             const badge = document.getElementById('sidebarViolationBadge');
             if (!badge) return;
             if (state.violations > 0) {
-                badge.textContent = `${state.violations} / ${state.maxViolations}`;
+                badge.textContent = `${state.violations}x`;
+                badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
+            } else {
+                badge.textContent = '0x';
+                badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            }
+        } / ${state.maxViolations}`;
                 badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-700';
             } else {
                 badge.textContent = `0 / ${state.maxViolations}`;
@@ -1429,6 +1672,7 @@
         function triggerSecurityViolation(reasonText) {
             if (!state.isExamActive) return;
             state.violations += 1;
+            state.isLockedByViolation = true;
             playWarningSiren();
             updateViolationBadge();
 
@@ -1436,19 +1680,17 @@
             if (reasonEl) reasonEl.textContent = reasonText;
 
             const counterEl = document.getElementById('violationCounterText');
-            if (counterEl) counterEl.textContent = `Pelanggaran ke-${state.violations} dari Maksimal ${state.maxViolations}`;
+            if (counterEl) counterEl.textContent = `Pelanggaran ke-${state.violations} (Tercatat) • Masukkan PIN 453`;
 
             setElementHidden('securityModal', false);
-
-            const isOverLimit = state.violations > state.maxViolations;
-            state.isLockedByViolation = isOverLimit;
-            setElementHidden('resumeExamBox', isOverLimit);
-            setElementHidden('proctorUnlockBox', !isOverLimit);
+            setElementHidden('resumeExamBox', true);
+            setElementHidden('proctorUnlockBox', false);
+            const errEl = document.getElementById('proctorErrorMsg');
+            if (errEl) errEl.classList.add('hidden');
             saveSessionToStorage();
         }
 
         function resumeExamFullscreen() {
-            if (state.isLockedByViolation) return;
             enterFullscreen();
             setElementHidden('securityModal', true);
         }
@@ -1456,12 +1698,10 @@
         function unlockWithProctorToken() {
             const tokenInput = document.getElementById('proctorTokenInput');
             if (!tokenInput) return;
-            const enteredToken = tokenInput.value.trim().toUpperCase();
-            const validPin = typeof state.proctorPin === 'string' ? state.proctorPin.trim().toUpperCase() : '';
+            const enteredToken = tokenInput.value.trim();
 
-            if (enteredToken === PROCTOR_TOKEN || (validPin && enteredToken === validPin)) {
+            if (enteredToken === '453') {
                 state.isLockedByViolation = false;
-                state.violations = 0;
                 tokenInput.value = '';
                 updateViolationBadge();
                 setElementHidden('proctorUnlockBox', true);
@@ -1470,6 +1710,10 @@
                 saveSessionToStorage();
                 enterFullscreen();
             } else {
+                const errEl = document.getElementById('proctorErrorMsg');
+                if (errEl) errEl.classList.remove('hidden');
+            }
+        } else {
                 const errEl = document.getElementById('proctorErrorMsg');
                 if (errEl) errEl.classList.remove('hidden');
             }
@@ -1498,8 +1742,17 @@
             }
         });
 
+        let lastViolationAt = 0;
+        const origTrigger = triggerSecurityViolation;
+        triggerSecurityViolation = function(reasonText) {
+            const now = Date.now();
+            if (now - lastViolationAt < 1200) return;
+            lastViolationAt = now;
+            origTrigger(reasonText);
+        };
+
         window.addEventListener('blur', () => {
-            if (state.isExamActive && document.getElementById('securityModal').classList.contains('hidden')) {
+            if (state.isExamActive && !document.hidden && document.getElementById('securityModal').classList.contains('hidden')) {
                 triggerSecurityViolation('Fokus layar penuh hilang! Dilarang membuka tab pencarian, percakapan, atau jendela lain.');
             }
         });
@@ -1543,18 +1796,34 @@
 
         function handlePrepareConfirmation(e) {
             e.preventDefault();
-            const studentData = {
-                name: document.getElementById('inputName').value.trim(),
-                nisn: document.getElementById('inputNisn').value.trim(),
-                birthPlace: document.getElementById('inputBirthPlace').value.trim(),
-                birthDate: document.getElementById('inputBirthDate').value,
-                className: document.getElementById('inputClass').value,
-                username: document.getElementById('inputUsername').value.trim(),
-                password: document.getElementById('inputPassword').value,
-                proctorId: document.getElementById('inputProctorId').value.trim(),
-                session: document.getElementById('inputSession').value,
-                subject: document.getElementById('inputSubject').value.trim()
+            const fullName = document.getElementById('inputName').value.trim();
+            if (!fullName) return;
+            const className = document.getElementById('inputClass')?.value || '9A';
+
+            state.student = {
+                name: fullName,
+                nisn: '-',
+                birthPlace: '-',
+                birthDate: '',
+                className,
+                username: fullName.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+                password: 'tka',
+                proctorId: 'PIN-453',
+                session: 'Tryout TKA',
+                subject: 'Bahasa Indonesia & Literasi + Survei Lingkungan Belajar'
             };
+
+            document.getElementById('confName').textContent = state.student.name;
+            document.getElementById('confNisnClass').textContent = `Kelas ${state.student.className}`;
+            document.getElementById('confBirth').textContent = 'Login Cepat Nama Lengkap';
+            document.getElementById('confUsername').textContent = state.student.username;
+            document.getElementById('confProctorSession').textContent = 'Kode Pelanggaran: 453';
+            document.getElementById('confSubject').textContent = state.student.subject;
+
+            document.getElementById('loginTokenError').classList.add('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('confirmCardPanel').classList.remove('hidden');
+        };
 
             state.student = studentData;
 
@@ -1576,6 +1845,10 @@
         }
 
         function handleStartExam() {
+            if (!state.student.name) {
+                backToLoginForm();
+                return;
+            }
             const tokenInput = document.getElementById('inputToken');
             const token = tokenInput ? tokenInput.value.trim().toUpperCase() : '';
 
@@ -1588,8 +1861,8 @@
 
             state.questionsByStage = {
                 1: prepareRandomizedQuestions(stage1Questions, true),
-                2: prepareRandomizedQuestions(stage2Questions, true),
-                3: prepareRandomizedQuestions(characterQuestions, false)
+                2: prepareRandomizedQuestions(stage2Questions, true, 30),
+                3: prepareRandomizedQuestions(characterQuestions, false, 10)
             };
 
             updateHeaderStudentInfo();
@@ -1727,7 +2000,7 @@
             container.className = `p-5 sm:p-7 flex-1 leading-relaxed space-y-5 ${fontClasses[state.fontSize]}`;
 
             if (state.currentStage === 3) {
-                document.getElementById('questionTypeBadge').textContent = 'Survei Karakter (Skala Sikap)';
+                document.getElementById('questionTypeBadge').textContent = 'Survei Lingkungan Belajar (Skala Sikap)';
                 document.getElementById('questionDomainBadge').textContent = `Dimensi: ${q.dimension}`;
 
                 const scales = [
@@ -1739,7 +2012,7 @@
 
                 container.innerHTML = `
                     <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 sm:p-5 text-slate-800 font-medium">
-                        <p class="text-xs font-bold text-purple-700 uppercase mb-1">Pernyataan Karakter #${state.currentQIndex + 1} (${q.id})</p>
+                        <p class="text-xs font-bold text-purple-700 uppercase mb-1">Pernyataan Lingkungan Belajar #${state.currentQIndex + 1} (${q.id})</p>
                         <p class="whitespace-pre-line">"${q.text}"</p>
                     </div>
                     <div class="space-y-3 pt-2">
@@ -1962,7 +2235,7 @@
 
         function confirmResetWithPin() {
             const pin = document.getElementById('resetPinInput').value.trim();
-            if (pin === state.proctorPin || pin.toUpperCase() === PROCTOR_TOKEN) {
+            if (pin === '453' || pin.toUpperCase() === String(state.proctorPin).toUpperCase()) {
                 clearSessionStorage();
                 closeResetPinModal();
                 location.reload();
@@ -2118,7 +2391,28 @@
 
             document.getElementById('examView').classList.add('hidden');
             document.getElementById('resultView').classList.remove('hidden');
-            document.getElementById('securityStatusBadge').innerHTML = `<span class="text-xs font-bold text-emerald-300">UJIAN SELESAI</span>`;
+            
+            saveResultToDatabase({
+                school: 'SMP EMPAT LIMA 3 MAJENANG - KEDUNGPRING',
+                student_name: state.student.name,
+                class_name: state.student.className,
+                subject: state.student.subject,
+                stage1_correct: stage1Correct,
+                stage1_total: s1List.length,
+                stage2_correct: stage2Correct,
+                stage2_total: s2List.length,
+                literacy_score: literacyScore,
+                survey_score_pct: charPercentage,
+                violations_count: state.violations,
+                violation_code: '453'
+            }).then((dbRes) => {
+                const badge = document.getElementById('securityStatusBadge');
+                if (badge) {
+                    const label = dbRes.mode === 'cloud' ? 'TERSIMPAN DB' : 'TERANTRI LOKAL';
+                    badge.innerHTML = `<span class="text-xs font-bold text-emerald-300">UJIAN SELESAI • ${label}</span>`;
+                }
+            });
+
         }
 
         window.addEventListener('DOMContentLoaded', () => {
